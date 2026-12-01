@@ -59,8 +59,14 @@ def package(source_repo):
     )
     if catalogue is None:
         raise ValueError("Expected the data catalogue sentence at the end of the EXHALE help note")
+    catalogue_sentence = replace_once(
+        catalogue[1],
+        b'href="https://data.hasp.ac.uk/"',
+        b'href="https://data.hasp.ac.uk/browser/search?include=dataset&amp;'
+        b'isPartOf=EXHALE%20Static%20Exposure%20Indicators"',
+    )
     sources = (
-        b"\n    <p>" + catalogue[1] + b" Sign in for free and explore the indicators. "
+        b"\n    <p>" + catalogue_sentence + b" Sign in for free and explore the indicators. "
         b'The indicators combine modelled air pollution grids from the '
         b'<a href="https://compliance-data.defra.gov.uk/" title="https://compliance-data.defra.gov.uk/" '
         b'target="_blank" rel="noopener noreferrer">UK Department for Environment, Food &amp; Rural Affairs (DEFRA)</a> '
@@ -73,6 +79,11 @@ def package(source_repo):
         b'at lower and upper geography levels. Geographic boundary datasets are available from the '
         b'<a href="https://geoportal.statistics.gov.uk/" target="_blank" rel="noopener noreferrer">'
         b'Open Geography portal from the Office for National Statistics (ONS)</a>.</p>\n'
+        b'    <p><strong>Suggested citation</strong><br>Imago - Data Service for Imagery, &amp; '
+        b'Healthy and Sustainable Places (HASP) Data Service. (2026). '
+        b'<cite>Air Pollution Exposure Indicators</cite> (Version 1.0) [Dataset]. Imago and HASP. '
+        b'<a href="https://doi.org/10.83203/FD0D-3Y89" target="_blank" rel="noopener noreferrer">'
+        b'https://doi.org/10.83203/FD0D-3Y89</a></p>\n'
         b'      <a href="/exhale-privacy.html">Privacy notice</a>\n    </div>'
     )
     html = html[:catalogue.start()] + sources + html[catalogue.end():]
