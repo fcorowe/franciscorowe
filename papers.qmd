@@ -71,7 +71,12 @@ if (nrow(papers) == 0) {
 
 papers$year_num <- suppressWarnings(as.integer(papers$year))
 current_year <- as.integer(format(Sys.Date(), "%Y"))
-papers <- papers[!is.na(papers$year_num) & papers$year_num >= 2008 & papers$year_num <= current_year, ]
+# Online-first papers can already have next year's issue date.
+verified <- read.csv("data/papers_manual_overrides.csv", stringsAsFactors = FALSE)
+early_dois <- verified$doi[verified$year %in% (current_year + 1L) & nzchar(verified$doi)]
+early_online <- papers$year_num == current_year + 1L & papers$doi %in% early_dois
+papers <- papers[!is.na(papers$year_num) & papers$year_num >= 2008 &
+                 (papers$year_num <= current_year | early_online), ]
 papers$year_label <- ifelse(is.na(papers$year_num), "n.d.", as.character(papers$year_num))
 papers_display <- papers[order(is.na(papers$year_num), -papers$year_num, papers$title, na.last = TRUE), ]
 papers_display$paper_no <- rev(seq_len(nrow(papers_display)))

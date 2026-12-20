@@ -4,6 +4,7 @@
 import csv
 import html
 import re
+from datetime import date
 from pathlib import Path
 
 
@@ -23,18 +24,24 @@ def normalize_title(value: str) -> str:
     return normalize_space(text)
 
 
-def valid_year(value: str) -> bool:
+def valid_year(value: str, early_online: bool = False) -> bool:
     text = str(value or "").strip()
-    return text.isdigit() and 2008 <= int(text) <= 2026
+    return text.isdigit() and 2008 <= int(text) <= date.today().year + int(early_online)
 
 
 def load_expected_titles():
+    with CSV_PATH.with_name("papers_manual_overrides.csv").open(newline="", encoding="utf-8-sig") as f:
+        early_dois = {
+            row["doi"] for row in csv.DictReader(f)
+            if row["doi"] and row["year"] == str(date.today().year + 1)
+        }
     with CSV_PATH.open(newline="", encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
     return [
         normalize_space(row.get("title", ""))
         for row in rows
-        if normalize_space(row.get("title", "")) and valid_year(row.get("year", ""))
+        if normalize_space(row.get("title", ""))
+        and valid_year(row.get("year", ""), row.get("doi") in early_dois)
     ]
 
 
