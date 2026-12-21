@@ -64,6 +64,9 @@ format:
 #| warning: false
 #| message: false
 
+# TODO: Add the arXiv URL for Compounding weather-related hazards once verified.
+# TODO: Add the arXiv URL for Trapped or sheltering? when the identifier is assigned.
+# TODO: Add the Nature Cities submission after confirming its exact title and authors.
 papers <- read.csv("data/papers_master.csv", stringsAsFactors = FALSE)
 if (nrow(papers) == 0) {
   stop("No publication data found. Run scripts/update_publications.py first.")

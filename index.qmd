@@ -28,6 +28,7 @@ format:
     <li>Spatial inequality</li>
     <li>Climate and sustainability</li>
     <li>Geographic data science and GeoAI</li>
+    <li>Causal inference</li>
   </ul>
 
   <nav class="rd-nav" aria-label="Main">

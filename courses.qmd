@@ -59,9 +59,9 @@ title: "Courses"
 
 ### Computational Social Science
 
-<span class="meta">Computational methods and digital trace data for social science research and practice.</span>
+<span class="meta">Computational methods and digital trace data for social science research and practice. Francisco teaches the causal inference lectures for the University of Liverpool module (2025–26).</span>
 
-[Course website](https://www.population-science.net)
+[Course website](https://computational-social-science.com)
 :::
 
 :::
